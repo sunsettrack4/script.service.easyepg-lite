@@ -41,7 +41,7 @@ def arrange_path(url, path):
             for i in f:
                 if i.startswith(b"\xef\xbb\xbf<?xml"):
                     return True, path
-                if i.startswith(b"<?xml"):
+                if i.startswith(b"<?xml") or i.startswith(b"<tv"):
                     return True, path
 
         os.remove(path)
