@@ -91,6 +91,7 @@ def epg_main_converter(item, data, channels, settings, ch_id=None, genres={}):
     airings = []
 
     table = item.findAll("table", {"class": "info-table"})[0].findAll("tr", {"class": "hover"})
+    now = datetime.now()
 
     for row in table:
         g = dict()
@@ -100,7 +101,12 @@ def epg_main_converter(item, data, channels, settings, ch_id=None, genres={}):
         times = columns[1].find("div").find("strong").get_text().split(" - ")
         date  = columns[1].find("div").find("span").get_text()[3:]
         
-        year    = str(datetime.now().year + 1) if datetime.now().month == 12 and date[3:4] == "01" else str(datetime.now().year)
+        month = int(date[3:5])
+        year = now.year
+        if now.month == 12 and month == 1:
+            year += 1
+        elif now.month == 1 and month == 12:
+            year -= 1
         date_sw = 1 if ((int(times[0][0:1]) > int(times[1][0:1])) or times[0] == times[1]) else 0
 
         g["start"] = int(datetime(*(time.strptime(f'{date}{year} {times[0]}', "%d.%m.%Y %H:%M")[0:6])).timestamp())
