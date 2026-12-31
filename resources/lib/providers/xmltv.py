@@ -3,7 +3,7 @@ import time, xmltodict
 
 
 def convert_timestring(string):
-    dt = datetime(*(time.strptime(string[0:13],'%Y%m%d%H%M%S')[0:6])).astimezone(timezone.utc)
+    dt = datetime(*(time.strptime(string[0:14],'%Y%m%d%H%M%S')[0:6]), tzinfo=timezone.utc)
     
     if string[15] == "+":
         dt -= timedelta(hours=int(string[16:18]), 
